@@ -62,6 +62,7 @@ const updateProfile = async (req, res) => {
   }
 };
 
+
 // UPLOAD PROFILE PICTURE
 const uploadProfilePicture = async (req, res) => {
   try {
@@ -74,7 +75,9 @@ const uploadProfilePicture = async (req, res) => {
     const user = await User.findById(req.user._id);
 
     if (!user) {
-      return res.status(404).json({ message: "User not found" });
+      return res.status(404).json({
+        message: "User not found"
+      });
     }
 
     user.profilePicture = `/uploads/${req.file.filename}`;
@@ -83,10 +86,13 @@ const uploadProfilePicture = async (req, res) => {
     res.status(200).json({
       message: "Profile picture uploaded successfully",
       profilePicture: user.profilePicture,
-      profilePictureUrl: `http://localhost:5000${user.profilePicture}`
+      profilePictureUrl: `https://project-gym-backend.onrender.com${user.profilePicture}`
     });
+
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({
+      message: error.message
+    });
   }
 };
 
